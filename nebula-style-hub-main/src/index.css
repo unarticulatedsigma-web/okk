@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Portfolio Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Futuristic Dark Theme Colors */
+    --background: 220 100% 4%;  /* Deep navy #0b0f19 */
+    --foreground: 200 100% 98%;  /* Bright white */
+
+    --card: 220 50% 8%;  /* Dark glass card */
+    --card-foreground: 200 100% 98%;
+
+    --popover: 220 50% 8%;
+    --popover-foreground: 200 100% 98%;
+
+    /* Neon Accents */
+    --primary: 187 100% 50%;  /* Neon cyan #00f7ff */
+    --primary-foreground: 220 100% 4%;
+
+    --secondary: 211 100% 50%;  /* Electric blue #007bff */
+    --secondary-foreground: 220 100% 4%;
+
+    --muted: 220 30% 15%;  /* Muted dark */
+    --muted-foreground: 200 20% 70%;
+
+    --accent: 263 76% 44%;  /* Purple gradient accent #6a11cb */
+    --accent-foreground: 200 100% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 200 100% 98%;
+
+    --border: 220 50% 15%;  /* Glass border */
+    --input: 220 50% 12%;
+    --ring: 187 100% 50%;  /* Neon cyan ring */
+
+    --radius: 0.75rem;
+
+    /* Custom Futuristic Colors */
+    --neon-cyan: 187 100% 50%;  /* #00f7ff */
+    --neon-blue: 211 100% 50%;  /* #007bff */
+    --neon-purple: 263 76% 44%;  /* #6a11cb */
+    --glass-bg: 220 50% 8% / 0.1;  /* Glassmorphism background */
+    --glass-border: 220 50% 25% / 0.2;  /* Glassmorphism border */
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(187 100% 50%), hsl(211 100% 50%));
+    --gradient-purple: linear-gradient(135deg, hsl(263 76% 44%), hsl(211 100% 50%));
+    --gradient-glass: linear-gradient(135deg, hsl(220 50% 8% / 0.1), hsl(220 50% 12% / 0.2));
+    
+    /* Shadows & Glows */
+    --shadow-neon: 0 0 20px hsl(187 100% 50% / 0.3), 0 0 40px hsl(187 100% 50% / 0.1);
+    --shadow-purple: 0 0 20px hsl(263 76% 44% / 0.3), 0 0 40px hsl(263 76% 44% / 0.1);
+    --shadow-glass: 0 8px 32px hsl(220 100% 4% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Force dark mode for futuristic theme */
+  .dark, html {
+    --background: 220 100% 4%;
+    --foreground: 200 100% 98%;
+    --card: 220 50% 8%;
+    --card-foreground: 200 100% 98%;
+    --popover: 220 50% 8%;
+    --popover-foreground: 200 100% 98%;
+    --primary: 187 100% 50%;
+    --primary-foreground: 220 100% 4%;
+    --secondary: 211 100% 50%;
+    --secondary-foreground: 220 100% 4%;
+    --muted: 220 30% 15%;
+    --muted-foreground: 200 20% 70%;
+    --accent: 263 76% 44%;
+    --accent-foreground: 200 100% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 200 100% 98%;
+    --border: 220 50% 15%;
+    --input: 220 50% 12%;
+    --ring: 187 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body overflow-x-hidden;
+    background: radial-gradient(ellipse at top, hsl(220 100% 6%) 0%, hsl(220 100% 4%) 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Components */
+  .glass-card {
+    @apply backdrop-blur-xl bg-card/10 border border-white/10 rounded-lg shadow-lg;
+    background: linear-gradient(135deg, hsl(220 50% 8% / 0.1), hsl(220 50% 12% / 0.2));
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-button {
+    @apply glass-card px-6 py-3 font-heading font-medium text-foreground;
+    @apply hover:scale-105 hover:shadow-[var(--shadow-neon)] transition-all duration-300;
+    @apply active:scale-95;
+  }
+
+  .neon-glow {
+    @apply transition-all duration-300;
+    box-shadow: var(--shadow-neon);
+  }
+
+  .neon-glow:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(187 100% 50% / 0.4), 0 0 60px hsl(187 100% 50% / 0.2);
+  }
+
+  .purple-glow {
+    @apply transition-all duration-300;
+    box-shadow: var(--shadow-purple);
+  }
+
+  .purple-glow:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(263 76% 44% / 0.4), 0 0 60px hsl(263 76% 44% / 0.2);
+  }
+
+  /* 3D Perspective Effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Starfield Animation */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .twinkle {
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  .twinkle:nth-child(odd) {
+    animation-delay: 1s;
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(1deg); }
+    66% { transform: translateY(-10px) rotate(-1deg); }
+  }
+
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float:nth-child(odd) {
+    animation-delay: 2s;
+  }
+
+  /* Hologram Effect */
+  .hologram {
+    @apply relative;
+    background: linear-gradient(45deg, transparent, hsl(187 100% 50% / 0.1), transparent);
+    background-size: 200% 200%;
+    animation: hologram-scan 3s linear infinite;
+  }
+
+  @keyframes hologram-scan {
+    0% { background-position: -200% -200%; }
+    100% { background-position: 200% 200%; }
+  }
+
+  /* Orbit Animation */
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); }
+  }
+
+  .orbit {
+    animation: orbit var(--orbit-duration) linear infinite;
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: var(--gradient-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-glass {
+    background: var(--gradient-glass);
+  }
+}
